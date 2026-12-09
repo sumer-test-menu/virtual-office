@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المقر الافتراضي</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070b1f;color:#e6ecff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#0d1230;border-bottom:1px solid #1e2a5a;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;color:#22d3ee;margin-inline-end:auto}
+button,select,input,textarea{font:inherit;background:#141c46;color:#e6ecff;border:1px solid #2a3a7a;border-radius:8px;padding:6px 10px}
+button{cursor:pointer}button:hover{border-color:#22d3ee}button.on,button.primary{background:#0e7490;border-color:#22d3ee}
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;position:relative;min-width:0}#c3d{width:100%;height:100%;display:block;touch-action:none}
+#fly{position:absolute;top:8px;inset-inline:8px;display:flex;gap:6px;flex-wrap:wrap}#fly button{background:rgba(13,18,48,.85);font-size:12px;padding:4px 8px}
+#info{position:absolute;bottom:8px;inset-inline:8px;max-height:45%;overflow:auto;background:rgba(13,18,48,.96);border:1px solid #2a3a7a;border-radius:12px;padding:10px;max-width:420px}
+.x{float:left;padding:0 8px}
+#panel{width:420px;overflow:auto;padding:10px;background:#0a0f2a;border-inline-start:1px solid #1e2a5a}
+#panel.full{width:100%}#c3d[hidden],#fly[hidden]{display:none}body[data-view=2d] #stage{display:none}
+.task{background:#101840;border:1px solid #22306a;border-radius:10px;padding:8px;margin:6px 0}.task.late{border-color:#ef4444}.task.off{opacity:.55}
+.muted{color:#8b97c9;font-size:12px;margin:2px 0}.tag{background:#7c2d12;border-radius:6px;padding:1px 6px;font-size:12px}
+.demo{background:#334155;color:#cbd5e1;border-radius:6px;padding:0 6px;font-size:11px;margin-inline:4px;font-style:normal}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sm button,.sm select{font-size:12px;padding:3px 7px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:8px}#panel:not(.full) .cols{grid-template-columns:1fr}
+h4{margin:12px 0 4px;color:#a5b4fc}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:9}#modal[hidden]{display:none}
+#modal .card{background:#0d1230;border:1px solid #2a3a7a;border-radius:14px;padding:16px;width:min(420px,92vw);max-height:90vh;overflow:auto}
+#modal label{display:block;margin:8px 0;font-size:13px}#modal input:not([type=checkbox]),#modal select,#modal textarea{display:block;width:100%;margin-top:3px}
+.inl{display:block;margin:6px 0}#note{padding:4px 12px;color:#fbbf24;font-size:12px}
+@media(max-width:800px){main{flex-direction:column}#panel{width:100%;max-height:50%;border-inline-start:0;border-top:1px solid #1e2a5a}#stage{min-height:40%}#panel.full{max-height:none}}
+</style></head><body>
+<header><h1>🏢 المقر الافتراضي</h1>
+<nav id="nav" style="display:flex;gap:6px;flex-wrap:wrap"><button data-panel="today">اليوم</button><button data-panel="board">المهام</button><button data-panel="team">الفريق</button><button data-panel="handoffs">التسليمات</button><button data-panel="leads" id="leadsTab" hidden>العملاء</button><button data-panel="settings">الإعدادات</button></nav>
+<button id="addtask" class="primary">+ مهمة</button><button id="addperson">+ عضو</button><button id="vbtn" data-view="2d">عرض 2D</button></header>
+<div id="note"></div>
+<main><div id="stage"><canvas id="c3d"></canvas><div id="fly"></div><div id="info" hidden></div></div><div id="panel"></div></main>
+<div id="modal" hidden></div>
+<script src="app.js"></script></body></html>
