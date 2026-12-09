@@ -33,6 +33,6 @@ h4{margin:12px 0 4px;color:#a5b4fc}.dot{display:inline-block;width:10px;height:1
 <main><div id="stage"><canvas id="c3d"></canvas><div id="fly"></div><div id="info" hidden></div></div><div id="panel"></div></main>
 <div id="modal" hidden></div>
 <script>
-(async()=>{try{let t='';for(let i=0;i<7;i++){const r=await fetch('c'+i+'.txt');if(!r.ok)break;t+=await r.text();}
+(async()=>{try{let t='';for(let i=0;i<7;i++){const r=await fetch('c'+i+'.txt');if(!r.ok)break;t+=(await r.text()).slice(0,i<5?-1:undefined);}
 const s=document.createElement('script');s.src=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));document.body.appendChild(s);}catch(e){document.body.insertAdjacentHTML('afterbegin','<p style="color:red">تعذر التحميل: '+e.message+'</p>')}})();
 </script></body></html>
